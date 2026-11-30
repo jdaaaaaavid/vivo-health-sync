@@ -1,0 +1,6 @@
+<script>
+export default {
+  onCreate() { console.log('[health-sync] app created') },
+  onDestroy() {}
+}
+</script>

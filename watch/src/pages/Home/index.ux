@@ -1,0 +1,17 @@
+<template>
+  <div class="page">
+    <text class="t1">健康同步</text>
+    <text class="t2">{{status}}</text>
+  </div>
+</template>
+<style>
+.page { flex-direction: column; background-color: #0b0b0b; }
+.t1 { font-size: 24px; color: #ffffff; }
+.t2 { font-size: 14px; color: #888888; margin-top: 8px; }
+</style>
+<script>
+export default {
+  data() { return { status: '就绪' } },
+  onInit() { console.log('[health-sync] page init') }
+}
+</script>
