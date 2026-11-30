@@ -1,17 +1,21 @@
 {
   "package": "com.linus.healthsync",
   "name": "健康同步",
-  "versionName": "0.1.0",
-  "versionCode": 1,
+  "versionName": "0.2.0",
+  "versionCode": 2,
+  "appCategory": ["other"],
   "icon": "/assets/images/logo.png",
   "deviceTypeList": ["watch-round", "watch-square"],
   "config": { "designWidth": 466, "debug": true },
   "display": { "backgroundColor": "#0b0b0b" },
   "minPlatformVersion": 1070,
+  "permissions": [
+    { "name": "watch.permission.READ_HEALTH_DATA" }
+  ],
   "features": [
     { "name": "blueos.health.health" },
-    { "name": "system.network" },
-    { "name": "blueos.network.fetch" }
+    { "name": "blueos.network.fetch" },
+    { "name": "system.network" }
   ],
   "router": {
     "entry": "pages/Home",
