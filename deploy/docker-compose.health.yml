@@ -1,7 +1,6 @@
-# vivo-health-sync staging 部署 —— 与服务器上 mysql84 容器复用同一 docker 网络
+# vivo-health-sync staging 部署 —— 独立容器 + SQLite(volume),零外部 DB 依赖
 # 用法: 在 124.222.9.165 上
-#   docker network connect mysql84_default health-api   # 或按实际网络名调整
-#   docker compose -f docker-compose.health.yml up -d --build
+#   cd /opt/vivo-health-sync/deploy && docker compose -f docker-compose.health.yml up -d --build
 services:
   health-api:
     container_name: health-api
@@ -12,13 +11,10 @@ services:
     ports:
       - "127.0.0.1:8210:8210"
     environment:
-      DB_HOST: mysql84                    # 服务器上 mysql84 容器名(按实际调整)
-      DB_PORT: "3306"
-      DB_USER: root
-      DB_PASSWORD: ${HEALTH_DB_PASSWORD}  # 从 .env 或 export 注入,不落盘
-      DB_NAME: healthy
       DEVICE_TOKEN: ${HEALTH_DEVICE_TOKEN}
       ADMIN_TOKEN: ${HEALTH_ADMIN_TOKEN}
+    volumes:
+      - ./data:/app/data          # SQLite 持久化(health.db)
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8210/health')"]
       interval: 60s

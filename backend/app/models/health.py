@@ -1,12 +1,12 @@
 """健康数据模型 —— health_daily(每日聚合) / health_samples(采样明细)。
 
-规范对齐 JenBook：Snowflake 主键必须显式赋值（服务端生成），MySQL 侧无自增。
+规范对齐 JenBook：Snowflake 主键服务端显式赋值（SQLite 与 MySQL 双兼容）。
 """
 from __future__ import annotations
 
 from datetime import date, datetime
 
-from sqlalchemy import Date, DateTime, Integer, String, UniqueConstraint, func
+from sqlalchemy import BigInteger, Date, DateTime, Integer, String, UniqueConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.database import Base
@@ -18,7 +18,7 @@ class HealthDaily(Base):
     __tablename__ = "health_daily"
     __table_args__ = (UniqueConstraint("date", "source", name="uk_date_source"),)
 
-    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
     date: Mapped[date] = mapped_column(Date, nullable=False, comment="数据日期")
     resting_hr: Mapped[int | None] = mapped_column(Integer, nullable=True, comment="静息心率 bpm")
     spo2_min: Mapped[int | None] = mapped_column(Integer, nullable=True, comment="当日血氧最低 %")
@@ -45,7 +45,7 @@ class HealthSample(Base):
 
     __tablename__ = "health_samples"
 
-    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    id: Mapped[int] = mapped_column(BigInteger, primary_key=True)
     client_sample_id: Mapped[str] = mapped_column(
         String(64), nullable=False, unique=True, comment="手表端生成的采样稳定 ID(重传去重)"
     )

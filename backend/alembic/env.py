@@ -1,4 +1,4 @@
-"""alembic 环境 —— 同步驱动(pymysql)跑迁移,运行时走 async(aiomysql),互不影响。"""
+"""alembic 环境 —— URL 取应用配置（默认 sqlite，env DATABASE_URL 可覆盖为 MySQL）。"""
 from __future__ import annotations
 
 import os
@@ -19,18 +19,14 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-settings = get_settings()
-sync_url = (
-    f"mysql+pymysql://{settings.db_user}:{settings.db_password}"
-    f"@{settings.db_host}:{settings.db_port}/{settings.db_name}?charset=utf8mb4"
-)
-config.set_main_option("sqlalchemy.url", sync_url)
+url = get_settings().database_url.replace("aiosqlite", "sqlite").replace("aiomysql", "pymysql")
+config.set_main_option("sqlalchemy.url", url)
 
 target_metadata = Base.metadata
 
 
 def run_migrations_offline() -> None:
-    context.configure(url=sync_url, target_metadata=target_metadata, literal_binds=True)
+    context.configure(url=url, target_metadata=target_metadata, literal_binds=True)
     with context.begin_transaction():
         context.run_migrations()
 

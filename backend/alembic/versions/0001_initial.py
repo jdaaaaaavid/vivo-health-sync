@@ -16,7 +16,7 @@ depends_on = None
 def upgrade() -> None:
     op.create_table(
         "health_daily",
-        sa.Column("id", sa.Integer, primary_key=True, autoincrement=True),
+        sa.Column("id", sa.BigInteger, primary_key=True),
         sa.Column("date", sa.Date, nullable=False, comment="数据日期"),
         sa.Column("resting_hr", sa.Integer, nullable=True, comment="静息心率 bpm"),
         sa.Column("spo2_min", sa.Integer, nullable=True, comment="当日血氧最低 %"),
@@ -38,7 +38,7 @@ def upgrade() -> None:
     )
     op.create_table(
         "health_samples",
-        sa.Column("id", sa.Integer, primary_key=True, autoincrement=True),
+        sa.Column("id", sa.BigInteger, primary_key=True),
         sa.Column(
             "client_sample_id",
             sa.String(64),

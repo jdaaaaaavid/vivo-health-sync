@@ -6,3 +6,4 @@ pymysql>=1.1
 alembic>=1.13
 pydantic-settings>=2.3
 cryptography>=42
+aiosqlite>=0.19

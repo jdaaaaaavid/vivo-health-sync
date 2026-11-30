@@ -9,12 +9,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=None, extra="ignore")
 
-    # MySQL
-    db_host: str = "127.0.0.1"
-    db_port: int = 3306
-    db_user: str = "root"
-    db_password: str = ""
-    db_name: str = "healthy"
+    # 存储：默认 SQLite(独立容器+volume)；显式 DATABASE_URL 可覆盖为 MySQL
+    # (对齐 JenBook 时使用 mysql+aiomysql://... 完整 URL)
+    database_url: str = "sqlite+aiosqlite:///data/health.db"
 
     # 鉴权（0.2.0 静态令牌）
     device_token: str = ""
